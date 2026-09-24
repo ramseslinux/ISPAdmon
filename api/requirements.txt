@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+psycopg[binary]
+redis
+pydantic
+routeros-api
+requests

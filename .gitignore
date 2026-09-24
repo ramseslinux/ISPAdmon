@@ -1,0 +1,61 @@
+# =========================
+# SECRETOS Y CONFIGURACION
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# PYTHON
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# =========================
+# LOGS
+# =========================
+*.log
+logs/
+
+# =========================
+# SO / EDITORES
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# =========================
+# TEMPORALES
+# =========================
+*.tmp
+*.swp
+*.bak
+*~
+
+# =========================
+# DOCKER / DATOS LOCALES
+# =========================
+postgres_data/
+redis_data/
+
+# =========================
+# CREDENCIALES / CERTIFICADOS
+# =========================
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+
+# Backups locales
+*.bak
