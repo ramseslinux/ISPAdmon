@@ -60,6 +60,8 @@ Un worker obtiene jobs `PENDING` o `RETRYING` cuyo `next_run_at` ya venció, los
 
 Un worker puede recuperar jobs `RUNNING` cuyo lease venció. El mismo mecanismo de lease se aplica al procesamiento de eventos Outbox no publicados. Las llamadas externas no deben ocurrir mientras se mantiene abierta la transacción de reclamo.
 
+`api/app/provisioning/worker.py` implementa el reclamo concurrente, la recuperación de leases, el estado final y el backoff exponencial. El worker recibe handlers por tipo de job; cada handler debe ser idempotente usando `idempotency_key`, configurar timeouts de red menores que el lease y lanzar `PermanentProvisioningError` o `RetryableProvisioningError` con un código estable. El código del error se persiste en `last_error`; no se guardan mensajes arbitrarios que puedan contener secretos. La conexión del worker a Docker Compose y los handlers de RouterOS se integran en las etapas siguientes.
+
 ## Reintentos
 
 Usar backoff progresivo para errores transitorios. Ejemplos:
