@@ -1,9 +1,0 @@
-{
-  "last_task": null,
-  "branch": "agent/customer-entity-minimal",
-  "files_touched": [
-    "api/app/domain/entities/customer.py"
-  ],
-  "pending_steps": [],
-  "updated_at": "2026-12-20T04:14:49.900808+00:00"
-}
