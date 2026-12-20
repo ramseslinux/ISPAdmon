@@ -59,3 +59,8 @@ secrets/
 
 # Backups locales
 *.bak
+
+# =========================
+# AGENTE LOCAL (estado, evidencia, ramas de trabajo)
+# =========================
+.agent/
