@@ -1,0 +1,8 @@
+{
+  "commit": "4d2a5358e4df2438a8e7be3f8469e88b5c4b4f51",
+  "rama": "agent/customer-entity-minimal",
+  "exit_code": 5,
+  "passed": false,
+  "output_tail": "\nno tests ran in 0.00s\n\n",
+  "timestamp": "2026-12-20T04:18:59.213583+00:00"
+}
