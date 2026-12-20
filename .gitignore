@@ -64,3 +64,8 @@ secrets/
 # AGENTE LOCAL (estado, evidencia, ramas de trabajo)
 # =========================
 .agent/
+
+# =========================
+# AGENTE LOCAL (estado, evidencia, ramas de trabajo)
+# =========================
+.agent/
