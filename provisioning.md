@@ -26,7 +26,15 @@ Worker
 
 ## Job
 
-Campos mínimos:
+La migración aditiva `database/migrations/0001_provisioning_jobs.sql` agrega `provisioning_jobs` y `outbox_events` sin renombrar las tablas comerciales actuales. Aplicarla una vez a cada base existente:
+
+```sh
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/0001_provisioning_jobs.sql
+```
+
+La migración es transaccional. `idempotency_key` es única; los índices parciales soportan la búsqueda de trabajos pendientes y la recuperación de leases vencidos. El payload se guarda como JSONB y no debe contener contraseñas, tokens ni otros secretos.
+
+Campos del job:
 
 - `id`
 - `type`
@@ -41,12 +49,18 @@ Campos mínimos:
 - `last_error`
 - `created_at`
 - `updated_at`
+- `max_attempts`
+- `locked_by`
+- `lease_expires_at`
+- `completed_at`
 
 ## Workers
 
-Un worker obtiene jobs `PENDING` o `RETRYING`, los bloquea de forma segura, cambia a `RUNNING`, ejecuta el provider y persiste el resultado.
+Un worker obtiene jobs `PENDING` o `RETRYING` cuyo `next_run_at` ya venció, los reclama en una transacción con `FOR UPDATE SKIP LOCKED`, cambia a `RUNNING` y asigna `locked_by` y `lease_expires_at`. Ejecuta el provider fuera de la transacción y luego persiste el resultado.
 
-Debe existir un mecanismo de lease/timeout para recuperar jobs cuyo worker murió.
+Un worker puede recuperar jobs `RUNNING` cuyo lease venció. El mismo mecanismo de lease se aplica al procesamiento de eventos Outbox no publicados. Las llamadas externas no deben ocurrir mientras se mantiene abierta la transacción de reclamo.
+
+`api/app/provisioning/worker.py` implementa el reclamo concurrente, la recuperación de leases, el estado final y el backoff exponencial. El worker recibe handlers por tipo de job; cada handler debe ser idempotente usando `idempotency_key`, configurar timeouts de red menores que el lease y lanzar `PermanentProvisioningError` o `RetryableProvisioningError` con un código estable. El código del error se persiste en `last_error`; no se guardan mensajes arbitrarios que puedan contener secretos. La conexión del worker a Docker Compose y los handlers de RouterOS se integran en las etapas siguientes.
 
 ## Reintentos
 

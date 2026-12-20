@@ -1,0 +1,73 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: isp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - isp-backend
+
+  redis:
+    image: redis:7-alpine
+    container_name: isp-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - isp-backend
+
+  api:
+    build:
+      context: ./api
+    container_name: isp-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379
+      MIKROTIK_HOST: ${MIKROTIK_HOST}
+      MIKROTIK_PORT: ${MIKROTIK_PORT}
+      MIKROTIK_USER: ${MIKROTIK_USER}
+      MIKROTIK_PASSWORD: ${MIKROTIK_PASSWORD}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - isp-backend
+
+  telegram-worker:
+    build:
+      context: ./api
+    container_name: isp-telegram-worker
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      MIKROTIK_HOST: ${MIKROTIK_HOST}
+      MIKROTIK_PORT: ${MIKROTIK_PORT}
+      MIKROTIK_USER: ${MIKROTIK_USER}
+      MIKROTIK_PASSWORD: ${MIKROTIK_PASSWORD}
+    depends_on:
+      - api
+    networks:
+      - isp-backend
+    command: ["python", "-u", "app/telegram_worker.py"]
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  isp-backend:
+    driver: bridge

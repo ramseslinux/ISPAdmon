@@ -56,11 +56,13 @@ La contraseña no se guarda en texto plano en esta tabla.
 
 ### provisioning_jobs
 
-`id`, `type`, `aggregate_type`, `aggregate_id`, `device_id`, `idempotency_key`, `payload`, `status`, `attempts`, `next_run_at`, `last_error`, timestamps.
+`id`, `type`, `aggregate_type`, `aggregate_id`, `device_id`, `idempotency_key`, `payload`, `status`, `attempts`, `max_attempts`, `next_run_at`, `locked_by`, `lease_expires_at`, `last_error`, `completed_at`, timestamps.
 
 ### outbox_events
 
-`id`, `event_type`, `aggregate_type`, `aggregate_id`, `payload`, `published_at`, `created_at`.
+`id`, `event_type`, `aggregate_type`, `aggregate_id`, `payload`, `published_at`, `attempts`, `next_attempt_at`, `locked_by`, `lease_expires_at`, `last_error`, `created_at`.
+
+La primera migración aditiva está en `database/migrations/0001_provisioning_jobs.sql`. Se aplica sin modificar ni renombrar las tablas existentes.
 
 ### audit_events
 
