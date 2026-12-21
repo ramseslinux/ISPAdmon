@@ -267,3 +267,111 @@ El operador trabaja con clientes y servicios; el sistema traduce esas decisiones
 7. security
 8. conventions
 9. ADRs
+
+## Pendientes de desarrollo - Soporte y atención técnica
+
+**Estado: estructura de base de datos autorizada; programación pendiente.**
+
+Se aprobó preparar el módulo de comunicación con clientes, reportes de soporte,
+asignación de técnicos y evaluación de la atención. Por ahora no se implementan
+endpoints, comandos funcionales de Telegram ni lógica de empleados o técnicos.
+
+### Comandos de Telegram aprobados
+
+- `/notificar todos "mensaje"`: notificación general a los clientes.
+- `/notificar 1001 "mensaje"`: notificación individual por número de cliente.
+- `/notificar zona norte "mensaje"`: notificación a clientes de una zona.
+
+Estos comandos quedan documentados como sintaxis aprobada, no como funcionalidad
+disponible.
+
+### Estructura de base de datos preparada
+
+- `tecnicos`: datos y estado de los técnicos.
+- `reportes_soporte`: reportes, prioridad, estado, servicio y zona.
+- `asignaciones_tecnicos`: historial de asignaciones y atención por técnico.
+- `notificaciones`: mensajes, destinatarios y resultado del envío.
+- `encuestas_atencion`: evaluación asociada al reporte, cliente y técnico.
+
+### Encuesta posterior al cierre
+
+Cuando se programe el flujo de cierre, se deberá solicitar al cliente:
+
+1. Calificación de atención: escala de 1 a 5.
+2. Calificación de velocidad de atención: escala de 1 a 5.
+3. Satisfacción general: escala de 1 a 5.
+4. Comentarios opcionales.
+
+La encuesta deberá quedar vinculada al reporte y al técnico correspondiente.
+Se conservarán las fechas de atención, cierre y respuesta para medir los tiempos
+y la calidad del servicio.
+
+### Pendientes de programación
+
+- [ ] Desarrollar administración de técnicos y sus permisos.
+- [ ] Desarrollar alta, consulta y seguimiento de reportes.
+- [ ] Implementar asignación y reasignación de técnicos.
+- [ ] Implementar notificaciones masivas, individuales y por zona.
+- [ ] Registrar el resultado de entrega de cada notificación.
+- [ ] Implementar cierre de reportes y cálculo del tiempo de atención.
+- [ ] Enviar encuesta al cliente después del cierre.
+- [ ] Consultar indicadores de atención, velocidad y satisfacción por técnico.
+- [ ] Agregar pruebas de integridad, permisos y flujo completo.
+
+### Migración para bases existentes
+
+La migración aditiva `database/migrations/0002_soporte_tecnico.sql` prepara
+la columna `clientes.zona`, las cinco tablas del módulo de soporte y sus índices.
+Es independiente de `0001_provisioning_jobs.sql`.
+
+**Estado: migración 0002 aplicada correctamente en PostgreSQL.**
+
+La ejecución finalizó correctamente con `COMMIT`. Se creó la columna
+`clientes.zona`, las cinco tablas del módulo de soporte y sus 13 índices.
+
+La estructura de base de datos está preparada. Las funcionalidades de soporte
+continúan pendientes de programación y autorización posterior. La aplicación
+de esta migración no implica que estén activos los comandos de Telegram,
+la administración de técnicos ni el flujo de encuestas.
+
+
+## Estado y continuidad de RamAI
+
+Consulta [ESTADO_RAMAI_BUSQUEDA_WEB_2026-12-20.md](docs/ESTADO_RAMAI_BUSQUEDA_WEB_2026-12-20.md)
+para conocer los cambios implementados, pruebas realizadas,
+pendientes y procedimiento de despliegue de la búsqueda web.
+
+## Frontend ISPAdmon — prototipos Stitch
+
+Se incorporó una primera biblioteca visual en `web/`, separada de la API y de la infraestructura. Incluye 20 pantallas HTML originales (10 módulos en modo claro y 10 en modo oscuro), el sistema de diseño y un catálogo navegable en `web/index.html`.
+
+**Estado: prototipos visuales; integración funcional pendiente.** Las pantallas contienen datos de demostración y no deben interpretarse como interfaces conectadas a PostgreSQL, FastAPI, MikroTik o RamAI. Consulta [web/README.md](web/README.md) para conocer la estructura y las reglas de integración.
+
+### Módulos visuales
+
+- Dashboard ejecutivo.
+- Administración de clientes.
+- Administración de servicios.
+- Planes de internet.
+- Historial y resumen de pagos.
+- Centro de aprovisionamiento.
+- MikroTik y diagnóstico de red.
+- Soporte técnico (prototipo futuro).
+- RamAI (solo lectura).
+- Administración y RBAC.
+
+### Integración progresiva y límites actuales
+
+La integración se realizará módulo por módulo, reutilizando una sola aplicación y un sistema común de temas claro/oscuro. La importación de estos HTML no habilita endpoints, autenticación, permisos ni operaciones reales.
+
+Antes de conectar cada vista se deberá validar el contrato REST, los DTOs, los estados de carga/error y los permisos. Las acciones de escritura, cobro, aprovisionamiento, suspensión/reactivación y cambios en MikroTik permanecerán deshabilitadas hasta contar con contratos y controles de seguridad verificados.
+
+La interfaz deberá respetar el esquema PostgreSQL vigente: `clientes.numero_cliente` es el consecutivo legible; `servicios` utiliza `ip_address`, `mac_address` y `estado`; `pagos` no incluye actualmente `estado` ni `fecha_vencimiento`. El módulo de soporte tiene estructura de base de datos preparada, pero su funcionalidad sigue pendiente. RamAI permanece en modo de solo lectura y esta incorporación no inicia pruebas ni despliegues de sus herramientas.
+
+### Siguiente secuencia de trabajo
+
+1. Revisar visualmente los prototipos y consolidar navegación, shell y temas.
+2. Definir contratos de lectura para dashboard, clientes, planes y servicios.
+3. Integrar vistas de lectura con manejo de errores y estados vacíos.
+4. Validar autenticación y RBAC antes de habilitar formularios.
+5. Incorporar operaciones de escritura individualmente, con pruebas y autorización explícita.

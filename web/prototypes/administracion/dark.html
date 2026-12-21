@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="es-MX" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISPAdmon — Administración y RBAC (Modo Oscuro)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F2942',
+        'electric-blue': '#1D63ED',
+        'light-primary': '#004BC3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D63ED',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#314863',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E4FF',
+        'light-on-secondary-container': '#0F2942',
+        'light-tertiary': '#973500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#5A1C00',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#DFE2F4',
+        'light-on-surface-variant': '#38485D',
+        'light-outline': '#505F76',
+        'light-outline-variant': '#C3C6D7',
+        'light-sidebar': '#111C2D',
+        'light-on-sidebar': '#E2E8F0',
+        'light-sidebar-muted': '#94A3B8',
+        'light-sidebar-active': '#1D63ED',
+        'light-on-sidebar-active': '#FFFFFF',
+        'dark-primary': '#8BA8FF',
+        'dark-on-primary': '#00184A',
+        'dark-primary-container': '#1D63ED',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B0C9E8',
+        'dark-on-secondary': '#0F2942',
+        'dark-secondary-container': '#19324B',
+        'dark-on-secondary-container': '#D1E4FF',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#7F2B00',
+        'dark-on-tertiary-container': '#FFEDE7',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#07172B',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#1B2B3F',
+        'dark-surface-container-lowest': '#041120',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102238',
+        'dark-surface-container-high': '#182C45',
+        'dark-surface-container-highest': '#213854',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-variant': '#213145',
+        'dark-on-surface-variant': '#B7C8E1',
+        'dark-outline': '#8292AA',
+        'dark-outline-variant': '#2C3D55',
+        'dark-sidebar': '#041120',
+        'dark-on-sidebar': '#E2E8F0',
+        'dark-sidebar-muted': '#94A3B8',
+        'dark-sidebar-active': '#1D63ED',
+        'dark-on-sidebar-active': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar fijo (App Shell) -->
+    <aside id="sidebar-nav" class="w-full lg:w-64 lg:shrink-0 bg-light-sidebar dark:bg-dark-sidebar text-light-on-sidebar dark:text-dark-on-sidebar border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-sidebar-active dark:bg-dark-sidebar-active text-light-on-sidebar-active dark:text-dark-on-sidebar-active">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">router</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-sidebar dark:text-dark-on-sidebar">ISPAdmon</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-sidebar-muted dark:text-dark-sidebar-muted">Consola WISP/ISP</p>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-light-sidebar-muted dark:text-dark-sidebar-muted uppercase">A. Resumen</p>
+            <a href="../dashboard-ejecutivo-dark/DashboardEjecutivoDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">history</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Actividad reciente</span>
+            </a>
+            <a href="#" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">warning</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Alertas operativas</span>
+              </span>
+              <span class="px-gutter-xs rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm tabular-nums">2</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-light-sidebar-muted dark:text-dark-sidebar-muted uppercase">B. Comercial</p>
+            <a href="../clientes-dark/ClientesDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">groups</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Clientes</span>
+            </a>
+            <a href="../servicios-dark/ServiciosDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">wifi</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Servicios</span>
+            </a>
+            <a href="../planes-dark/PlanesDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">speed</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Planes de Internet</span>
+            </a>
+            <a href="../pagos-dark/PagosDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">payments</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Historial de pagos</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-light-sidebar-muted dark:text-dark-sidebar-muted uppercase">C. Operaciones</p>
+            <a href="../aprovisionamiento-dark/AprovisionamientoDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">sync_alt</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Aprovisionamiento</span>
+            </a>
+            <a href="../aprovisionamiento-dark/AprovisionamientoDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">pending_actions</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Trabajos pendientes</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-light-sidebar-muted dark:text-dark-sidebar-muted uppercase">D. Infraestructura</p>
+            <a href="../infraestructura-dark/InfraestructuraDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">dns</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">MikroTik y Routers</span>
+            </a>
+            <a href="../infraestructura-dark/InfraestructuraDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">network_check</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Diagnóstico</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between px-gutter-sm">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-sidebar-muted dark:text-dark-sidebar-muted uppercase">E. Soporte técnico</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-sidebar-muted dark:text-dark-sidebar-muted">Futuro</span>
+            </div>
+            <a href="../soporte-tecnico-dark/SoporteTecnicoDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-sidebar-muted dark:text-dark-sidebar-muted hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Mesa de ayuda</span>
+            </a>
+            <a href="../soporte-tecnico-dark/SoporteTecnicoDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-sidebar-muted dark:text-dark-sidebar-muted hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">engineering</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Técnicos y encuestas</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-light-sidebar-muted dark:text-dark-sidebar-muted uppercase">F. Inteligencia Artificial</p>
+            <a href="../ramai-dark/RamAIDark.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-sidebar dark:text-dark-on-sidebar hover:bg-light-secondary dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-sidebar-muted dark:text-dark-sidebar-muted" aria-hidden="true">smart_toy</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">RamAI (Local)</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-sidebar-muted dark:text-dark-sidebar-muted whitespace-nowrap shrink-0">Solo lectura</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-light-sidebar-muted dark:text-dark-sidebar-muted uppercase">G. Administración</p>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-sidebar-active dark:bg-dark-sidebar-active text-light-on-sidebar-active dark:text-dark-on-sidebar-active">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Configuración y RBAC</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-secondary dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 rounded-full bg-light-success dark:bg-dark-success" aria-hidden="true"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-sidebar-muted dark:text-dark-sidebar-muted">FastAPI · PG16 · Redis</span>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-sidebar-muted dark:text-dark-sidebar-muted">v1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface-container-lowest dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-light-outline dark:text-dark-outline">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">ISPAdmon</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">/</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Administración</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">/</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Configuración y RBAC</span>
+          </nav>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Administración del sistema</h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <label data-component-id="input-field-search-dark" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-64">
+            <span class="material-symbols-outlined absolute left-gutter-md text-light-outline dark:text-dark-outline text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Buscar cliente, teléfono o IP..." class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low pl-10 pr-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </label>
+
+          <button data-component-id="button-icon-dark" data-component-type="button" data-component-variant="icon" type="button" aria-label="Centro de notificaciones" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container flex items-center justify-center font-label text-label-md">RL</div>
+            <div class="hidden sm:block">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Ramsés</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline dark:text-dark-outline">Admin NOC</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Apartados de usuarios, roles RBAC y auditoría preparados según la arquitectura prevista (security.md). Su gestión activa requiere endpoints dedicados en FastAPI.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-start">
+          <!-- Roles, permisos y estado de integraciones -->
+          <section class="xl:col-span-2 flex flex-col gap-gutter-lg">
+            <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden">
+              <header class="p-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Roles y permisos previstos (RBAC)</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-outline dark:text-dark-outline">Arquitectura prevista</span>
+              </header>
+              <div data-component-id="table-interactive-dark" data-component-type="table" data-component-variant="interactive" class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Rol</span></th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Alcance previsto</span></th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Estado</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Admin NOC</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Operación total, infraestructura y configuración</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-outline dark:text-dark-outline">Preparado</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Operador comercial</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Clientes, servicios, planes y consulta de pagos</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-outline dark:text-dark-outline">Preparado</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Integraciones y servicios Docker</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">FastAPI + PostgreSQL 16</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container">Activo</span>
+                </div>
+                <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Redis + Worker</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container">Activo</span>
+                </div>
+                <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Telegram Bot + Ollama</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container">Activo</span>
+                </div>
+                <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Auditoría (audit_events)</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-outline dark:text-dark-outline">Previsto</span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Configuración regional -->
+          <aside aria-label="Configuración general" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">Configuración general</h2>
+            <dl class="flex flex-col gap-gutter-sm">
+              <div>
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline dark:text-dark-outline">Idioma y región</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Español de México (es-MX)</dd>
+              </div>
+              <div>
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline dark:text-dark-outline">Moneda</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">MXN ($)</dd>
+              </div>
+              <div>
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline dark:text-dark-outline">Unidades de velocidad</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">Mbps</dd>
+              </div>
+              <div>
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline dark:text-dark-outline">Zona horaria</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">America/Mexico_City (configurable)</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
