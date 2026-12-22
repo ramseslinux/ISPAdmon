@@ -344,3 +344,14 @@ Una función solo se marca como terminada cuando:
 ## 12. Siguiente paso
 
 Crear una rama de integración desde el main vigente y comparar, por archivo, la evolución local de seguridad y operación con el código publicado. Resolver primero main.py y provision.py, revisar módulos duplicados y ejecutar pruebas en entorno aislado. Mantener la rama documental separada hasta que la integración del código esté revisada.
+
+## 13. Bitácora — actualización del README (22/12/2026)
+
+- **Acción:** reorganización del README para convertirlo en guía de instalación y operación, además de descripción del proyecto.
+- **Contenido:** requisitos previos; instalación con Docker Compose; configuración de `.env`; inicialización de PostgreSQL; migración de provisioning jobs; comandos de verificación, logs y operación; advertencias de red y secretos.
+- **Flujos documentados:** cobranza en efectivo por Administración; efectivo recibido por Instalador con entrega y conciliación; transferencia bancaria; asignación del Instalador; registro de instalación física; clasificación, confirmación y acreditación del pago de instalación.
+- **Flujos propuestos identificados:** suspensión por falta de pago; reactivación; cambio PPPoE/DHCP; conciliación bancaria automática; alcance técnico por rol; autorización y ejecución de operaciones de servicio.
+- **Archivos afectados:** README.md.
+- **Verificación:** GitHub devolvió el README actualizado; se comprobaron las secciones de instalación, cobranza, Instalador, flujos propuestos y advertencias de secretos.
+- **Respaldo:** versión anterior conservada en el historial de commits de la rama documental; no se modificó `main`.
+- **Siguiente pendiente:** revisar los comandos en una instalación limpia de laboratorio y validar el flujo completo de inicialización/restauración antes de presentar el procedimiento como apto para producción.
